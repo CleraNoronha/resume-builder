@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder | Create Your Professional Resume</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-file-alt"></i>
+      <span>Resume Builder</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="introduce.html">About</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <div class="split-screen">
+      
+      <!-- Left Panel - Welcome -->
+      <div class="left-panel">
+        <div class="welcome-content">
+          <h1>Build Your <span class="highlight">Professional Resume</span></h1>
+          <p>Create stunning resumes in minutes. Stand out from the crowd and land your dream job.</p>
+          <div class="features">
+            <div class="feature-item">
+              <i class="fas fa-bolt"></i>
+              <span>Quick & Easy</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Responsive Design</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-cloud-download"></i>
+              <span>Download PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel - Forms -->
+      <div class="right-panel">
+        <div class="form-container">
+          
+          <!-- Toggle Buttons -->
+          <div class="toggle-buttons">
+            <button id="showLogin" class="toggle-btn active">Login</button>
+            <button id="showRegister" class="toggle-btn">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form active">
+            <h2>Welcome Back!</h2>
+            <p class="form-subtitle">Login to continue building your resume</p>
+            
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="loginEmail" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form">
+            <h2>Create Account</h2>
+            <p class="form-subtitle">Start building your professional resume today</p>
+            
+            <div class="input-group">
+              <i class="fas fa-user"></i>
+              <input type="text" id="name" placeholder="Full Name" required>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-user-plus"></i> Register
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Toggle between login and register forms
+    const showLogin = document.getElementById('showLogin');
+    const showRegister = document.getElementById('showRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    showLogin.addEventListener('click', () => {
+      showLogin.classList.add('active');
+      showRegister.classList.remove('active');
+      loginForm.classList.add('active');
+      registerForm.classList.remove('active');
+    });
+
+    showRegister.addEventListener('click', () => {
+      showRegister.classList.add('active');
+      showLogin.classList.remove('active');
+      registerForm.classList.add('active');
+      loginForm.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

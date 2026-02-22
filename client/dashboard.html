@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar dashboard-nav">
+    <div class="logo">
+      <i class="fas fa-file-alt"></i>
+      <span>Resume Builder</span>
+    </div>
+    <div class="user-info">
+      <span id="userName">Welcome!</span>
+      <button onclick="logout()" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="dashboard-container">
+    
+    <!-- Template Selection Section -->
+    <div class="dashboard-section">
+      <div class="section-header">
+        <h2><i class="fas fa-palette"></i> Choose a Template</h2>
+      </div>
+      <div class="template-selector">
+        <div class="template-card active" data-template="modern" onclick="selectTemplate('modern')">
+          <div class="template-preview modern-preview">
+            <div class="preview-header"></div>
+            <div class="preview-content">
+              <div class="preview-line short"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line medium"></div>
+            </div>
+          </div>
+          <h3>Modern</h3>
+          <p>Clean & Contemporary</p>
+        </div>
+        
+        <div class="template-card" data-template="classic" onclick="selectTemplate('classic')">
+          <div class="template-preview classic-preview">
+            <div class="preview-header"></div>
+            <div class="preview-content">
+              <div class="preview-line short"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line medium"></div>
+            </div>
+          </div>
+          <h3>Classic</h3>
+          <p>Traditional Professional</p>
+        </div>
+        
+        <div class="template-card" data-template="minimal" onclick="selectTemplate('minimal')">
+          <div class="template-preview minimal-preview">
+            <div class="preview-header"></div>
+            <div class="preview-content">
+              <div class="preview-line short"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line medium"></div>
+            </div>
+          </div>
+          <h3>Minimal</h3>
+          <p>Simple & Elegant</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Form Section -->
+    <div class="dashboard-section">
+      <div class="section-header">
+        <h2><i class="fas fa-plus-circle"></i> Create New Resume</h2>
+      </div>
+      
+      <!-- Personal Information -->
+      <div class="form-section">
+        <h3><i class="fas fa-user"></i> Personal Information</h3>
+        <div class="form-row photo-row">
+          <div class="input-group">
+            <label for="photo"><i class="fas fa-camera"></i> Photo (optional)</label>
+            <input type="file" id="photo" accept="image/*" onchange="previewPhoto(this)">
+            <input type="hidden" id="photoData" value="">
+          </div>
+        </div>
+        <div id="photoPreview" class="photo-preview"></div>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe">
+          </div>
+          <div class="input-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="email" placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+            <input type="tel" id="phone" placeholder="(123) 456-7890">
+          </div>
+          <div class="input-group">
+            <label for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+            <input type="text" id="address" placeholder="City, State">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+            <input type="url" id="linkedin" placeholder="linkedin.com/in/johndoe">
+          </div>
+          <div class="input-group">
+            <label for="website"><i class="fas fa-globe"></i> Website/Portfolio</label>
+            <input type="url" id="website" placeholder="www.johndoe.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- Objective -->
+      <div class="form-section">
+        <h3><i class="fas fa-bullseye"></i> Career Objective</h3>
+        <div class="input-group">
+          <textarea id="objective" rows="3" placeholder="Write your career objective..."></textarea>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="form-section">
+        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+        <div id="experienceFields">
+          <div class="experience-entry">
+            <div class="form-row">
+              <div class="input-group">
+                <label>Company</label>
+                <input type="text" class="exp-company" placeholder="Company Name">
+              </div>
+              <div class="input-group">
+                <label>Position</label>
+                <input type="text" class="exp-position" placeholder="Job Title">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="input-group">
+                <label>Start Date</label>
+                <input type="text" class="exp-start" placeholder="Jan 2020">
+              </div>
+              <div class="input-group">
+                <label>End Date</label>
+                <input type="text" class="exp-end" placeholder="Present">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Description</label>
+              <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+            </div>
+          </div>
+        </div>
+        <button onclick="addExperience()" class="add-btn">
+          <i class="fas fa-plus"></i> Add Another Experience
+        </button>
+      </div>
+
+      <!-- Education -->
+      <div class="form-section">
+        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+        <div id="educationFields">
+          <div class="education-entry">
+            <div class="form-row">
+              <div class="input-group">
+                <label>Institution</label>
+                <input type="text" class="edu-institution" placeholder="University Name">
+              </div>
+              <div class="input-group">
+                <label>Degree</label>
+                <input type="text" class="edu-degree" placeholder="Bachelor of Science">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="input-group">
+                <label>Field of Study</label>
+                <input type="text" class="edu-field" placeholder="Computer Science">
+              </div>
+              <div class="input-group">
+                <label>Graduation Date</label>
+                <input type="text" class="edu-graduation" placeholder="May 2020">
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="addEducation()" class="add-btn">
+          <i class="fas fa-plus"></i> Add Another Education
+        </button>
+      </div>
+
+      <!-- Skills -->
+      <div class="form-section">
+        <h3><i class="fas fa-tools"></i> Skills</h3>
+        <div class="input-group">
+          <label for="skills">Enter skills separated by commas</label>
+          <input type="text" id="skills" placeholder="JavaScript, React, Node.js, Python, SQL">
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="form-section">
+        <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+        <div id="projectFields">
+          <div class="project-entry">
+            <div class="form-row">
+              <div class="input-group">
+                <label>Project Name</label>
+                <input type="text" class="proj-name" placeholder="Project Title">
+              </div>
+              <div class="input-group">
+                <label>Technologies Used</label>
+                <input type="text" class="proj-tech" placeholder="React, Node.js, MongoDB">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Description</label>
+              <textarea class="proj-description" rows="3" placeholder="Describe the project, your role, and achievements..."></textarea>
+            </div>
+            <div class="input-group">
+              <label>Project Link (optional)</label>
+              <input type="url" class="proj-link" placeholder="github.com/user/project">
+            </div>
+          </div>
+        </div>
+        <button onclick="addProject()" class="add-btn">
+          <i class="fas fa-plus"></i> Add Another Project
+        </button>
+      </div>
+
+      <!-- Certificates -->
+      <div class="form-section">
+        <h3><i class="fas fa-certificate"></i> Certificates</h3>
+        <div id="certificateFields">
+          <div class="certificate-entry">
+            <div class="form-row">
+              <div class="input-group">
+                <label>Certificate Name</label>
+                <input type="text" class="cert-name" placeholder="AWS Solutions Architect">
+              </div>
+              <div class="input-group">
+                <label>Issuing Organization</label>
+                <input type="text" class="cert-org" placeholder="Amazon Web Services">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="input-group">
+                <label>Date Obtained</label>
+                <input type="text" class="cert-date" placeholder="January 2024">
+              </div>
+              <div class="input-group">
+                <label>Credential ID (optional)</label>
+                <input type="text" class="cert-id" placeholder="ABC123XYZ">
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="addCertificate()" class="add-btn">
+          <i class="fas fa-plus"></i> Add Another Certificate
+        </button>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="form-section">
+        <h3><i class="fas fa-info-circle"></i> Additional Information</h3>
+        <div class="input-group">
+          <label for="languages">Languages</label>
+          <input type="text" id="languages" placeholder="English (Native), Spanish (Fluent), French (Basic)">
+        </div>
+        <div class="input-group">
+          <label for="interests">Interests & Hobbies</label>
+          <input type="text" id="interests" placeholder="Reading, Photography, Traveling">
+        </div>
+        <div class="input-group">
+          <label for="additionalInfo">Any other information</label>
+          <textarea id="additionalInfo" rows="3" placeholder="Volunteer work, publications, conferences, etc."></textarea>
+        </div>
+      </div>
+
+      <!-- Resume Title -->
+      <div class="form-section">
+        <div class="input-group">
+          <label for="title"><i class="fas fa-heading"></i> Resume Title</label>
+          <input type="text" id="title" placeholder="e.g., Software Engineer Resume">
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button onclick="previewResume()" class="save-btn">
+          <i class="fas fa-eye"></i> Preview & Download
+        </button>
+        <button onclick="clearForm()" class="clear-btn">
+          <i class="fas fa-trash"></i> Clear
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let selectedTemplate = 'modern';
+
+    // Display user name
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user && document.getElementById("userName")) {
+      document.getElementById("userName").textContent = `Hi, ${user.name}!`;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    }
+
+    // Select template
+    function selectTemplate(template) {
+      selectedTemplate = template;
+      document.querySelectorAll('.template-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      document.querySelector(`[data-template="${template}"]`).classList.add('active');
+    }
+
+    // Photo preview function
+    function previewPhoto(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('photoData').value = e.target.result;
+          document.getElementById('photoPreview').innerHTML = 
+            '<img src="' + e.target.result + '" alt="Photo Preview" class="photo-img">';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Add experience field
+    function addExperience() {
+      const container = document.getElementById('experienceFields');
+      const entry = document.createElement('div');
+      entry.className = 'experience-entry';
+      entry.innerHTML = `
+        <div class="form-row">
+          <div class="input-group">
+            <label>Company</label>
+            <input type="text" class="exp-company" placeholder="Company Name">
+          </div>
+          <div class="input-group">
+            <label>Position</label>
+            <input type="text" class="exp-position" placeholder="Job Title">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label>Start Date</label>
+            <input type="text" class="exp-start" placeholder="Jan 2020">
+          </div>
+          <div class="input-group">
+            <label>End Date</label>
+            <input type="text" class="exp-end" placeholder="Present">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Description</label>
+          <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+        </div>
+        <button onclick="this.parentElement.remove()" class="remove-btn"><i class="fas fa-times"></i> Remove</button>
+      `;
+      container.appendChild(entry);
+    }
+
+    // Add education field
+    function addEducation() {
+      const container = document.getElementById('educationFields');
+      const entry = document.createElement('div');
+      entry.className = 'education-entry';
+      entry.innerHTML = `
+        <div class="form-row">
+          <div class="input-group">
+            <label>Institution</label>
+            <input type="text" class="edu-institution" placeholder="University Name">
+          </div>
+          <div class="input-group">
+            <label>Degree</label>
+            <input type="text" class="edu-degree" placeholder="Bachelor of Science">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label>Field of Study</label>
+            <input type="text" class="edu-field" placeholder="Computer Science">
+          </div>
+          <div class="input-group">
+            <label>Graduation Date</label>
+            <input type="text" class="edu-graduation" placeholder="May 2020">
+          </div>
+        </div>
+        <button onclick="this.parentElement.remove()" class="remove-btn"><i class="fas fa-times"></i> Remove</button>
+      `;
+      container.appendChild(entry);
+    }
+
+    // Add project field
+    function addProject() {
+      const container = document.getElementById('projectFields');
+      const entry = document.createElement('div');
+      entry.className = 'project-entry';
+      entry.innerHTML = `
+        <div class="form-row">
+          <div class="input-group">
+            <label>Project Name</label>
+            <input type="text" class="proj-name" placeholder="Project Title">
+          </div>
+          <div class="input-group">
+            <label>Technologies Used</label>
+            <input type="text" class="proj-tech" placeholder="React, Node.js, MongoDB">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Description</label>
+          <textarea class="proj-description" rows="3" placeholder="Describe the project, your role, and achievements..."></textarea>
+        </div>
+        <div class="input-group">
+          <label>Project Link (optional)</label>
+          <input type="url" class="proj-link" placeholder="github.com/user/project">
+        </div>
+        <button onclick="this.parentElement.remove()" class="remove-btn"><i class="fas fa-times"></i> Remove</button>
+      `;
+      container.appendChild(entry);
+    }
+
+    // Add certificate field
+    function addCertificate() {
+      const container = document.getElementById('certificateFields');
+      const entry = document.createElement('div');
+      entry.className = 'certificate-entry';
+      entry.innerHTML = `
+        <div class="form-row">
+          <div class="input-group">
+            <label>Certificate Name</label>
+            <input type="text" class="cert-name" placeholder="AWS Solutions Architect">
+          </div>
+          <div class="input-group">
+            <label>Issuing Organization</label>
+            <input type="text" class="cert-org" placeholder="Amazon Web Services">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label>Date Obtained</label>
+            <input type="text" class="cert-date" placeholder="January 2024">
+          </div>
+          <div class="input-group">
+            <label>Credential ID (optional)</label>
+            <input type="text" class="cert-id" placeholder="ABC123XYZ">
+          </div>
+        </div>
+        <button onclick="this.parentElement.remove()" class="remove-btn"><i class="fas fa-times"></i> Remove</button>
+      `;
+      container.appendChild(entry);
+    }
+
+    // Clear form
+    function clearForm() {
+      document.getElementById('fullName').value = "";
+      document.getElementById('email').value = "";
+      document.getElementById('phone').value = "";
+      document.getElementById('address').value = "";
+      document.getElementById('linkedin').value = "";
+      document.getElementById('website').value = "";
+      document.getElementById('objective').value = "";
+      document.getElementById('skills').value = "";
+      document.getElementById('languages').value = "";
+      document.getElementById('interests').value = "";
+      document.getElementById('additionalInfo').value = "";
+      document.getElementById('title').value = "";
+      
+      // Reset experience fields
+      document.getElementById('experienceFields').innerHTML = `
+        <div class="experience-entry">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Company</label>
+              <input type="text" class="exp-company" placeholder="Company Name">
+            </div>
+            <div class="input-group">
+              <label>Position</label>
+              <input type="text" class="exp-position" placeholder="Job Title">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>Start Date</label>
+              <input type="text" class="exp-start" placeholder="Jan 2020">
+            </div>
+            <div class="input-group">
+              <label>End Date</label>
+              <input type="text" class="exp-end" placeholder="Present">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Description</label>
+            <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+          </div>
+        </div>
+      `;
+      
+      // Reset education fields
+      document.getElementById('educationFields').innerHTML = `
+        <div class="education-entry">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Institution</label>
+              <input type="text" class="edu-institution" placeholder="University Name">
+            </div>
+            <div class="input-group">
+              <label>Degree</label>
+              <input type="text" class="edu-degree" placeholder="Bachelor of Science">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>Field of Study</label>
+              <input type="text" class="edu-field" placeholder="Computer Science">
+            </div>
+            <div class="input-group">
+              <label>Graduation Date</label>
+              <input type="text" class="edu-graduation" placeholder="May 2020">
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Reset project fields
+      document.getElementById('projectFields').innerHTML = `
+        <div class="project-entry">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Project Name</label>
+              <input type="text" class="proj-name" placeholder="Project Title">
+            </div>
+            <div class="input-group">
+              <label>Technologies Used</label>
+              <input type="text" class="proj-tech" placeholder="React, Node.js, MongoDB">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Description</label>
+            <textarea class="proj-description" rows="3" placeholder="Describe the project, your role, and achievements..."></textarea>
+          </div>
+          <div class="input-group">
+            <label>Project Link (optional)</label>
+            <input type="url" class="proj-link" placeholder="github.com/user/project">
+          </div>
+        </div>
+      `;
+      
+      // Reset certificate fields
+      document.getElementById('certificateFields').innerHTML = `
+        <div class="certificate-entry">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Certificate Name</label>
+              <input type="text" class="cert-name" placeholder="AWS Solutions Architect">
+            </div>
+            <div class="input-group">
+              <label>Issuing Organization</label>
+              <input type="text" class="cert-org" placeholder="Amazon Web Services">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>Date Obtained</label>
+              <input type="text" class="cert-date" placeholder="January 2024">
+            </div>
+            <div class="input-group">
+              <label>Credential ID (optional)</label>
+              <input type="text" class="cert-id" placeholder="ABC123XYZ">
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
